@@ -1,56 +1,170 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <title id="titleWeb"></title>
-    <!-- Required meta tags -->
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Bootstrap CSS -->
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/spinload.css">
-    <link rel="stylesheet" type="text/css" href=" https://fonts.googleapis.com/css?family=Pacifico" />
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+<title>For Hoor 💗</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: radial-gradient(circle at top, #1a1a2e, #0f0f1a);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: white;
+}
+
+/* Glass Card */
+.container {
+    text-align: center;
+    padding: 30px;
+    max-width: 90%;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(255, 105, 180, 0.2);
+}
+
+/* Message */
+.message {
+    font-size: 1.5rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    min-height: 80px;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+/* Button */
+button {
+    padding: 12px 28px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #ff4d88, #ff85a2);
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255, 77, 136, 0.5);
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+/* Final Text */
+.final {
+    font-size: 2rem;
+    margin-top: 20px;
+    opacity: 0;
+    transition: 1.2s;
+    color: #ff85a2;
+}
+
+/* Floating */
+.cute {
+    position: absolute;
+    animation: floatUp linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh); }
+    100% { transform: translateY(-10vh); }
+}
+
+/* Mobile */
+@media(max-width:600px){
+    .message { font-size: 1.3rem; }
+    .final { font-size: 1.6rem; }
+}
+</style>
 </head>
 
-<body onload="loadSound()">
-    <div class="wrapper">
-        <!-- Preloader -->
-        <div id="preloader">
-            <div class="spinner">
-                <div class="rect1"></div>
-                <div class="rect2"></div>
-                <div class="rect3"></div>
-                <div class="rect4"></div>
-                <div class="rect5"></div>
-            </div>
-        </div>
-        <div id="bg"></div>
-        <div class="content">
-            <header>
-                <h2 id="title"></h2>
-                <h4 id="desc"></h4>
-            </header>
-            <button id="yes" type="button" class="btn btn-danger btn-lg"> </button>
-            <button id="no" type="button" class="btn btn-info btn-lg"></button>
-        </div>
-    </div>
-    <!-- Optional JavaScript -->
-    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
-    <script src="https://code.jquery.com/jquery-3.4.1.js" integrity="sha256-WpOohJOqMqqyKL9FccASB9O0KwACQJpFTUBLTYOVvVU=" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>
-    <script src="./config.js"></script>
-    <script src="./js/main.js"></script>
+<body>
 
-    <script>
-        function loadSound() {
-            var audio = new Audio('sound/sound.mp3');
-            audio.play();
-        }
-    </script>
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <div id="msg" class="message"></div>
+    <button onclick="nextMessage()">Tap 💗</button>
+    <div id="finalMsg" class="final">I Love You, Hoor 💖</div>
+</div>
+
+<script>
+const messages = [
+    "Hoor… being with you just feels right.",
+    "Not in a loud way… not in a complicated way…",
+    "Just simple… calm… and real.",
+    "You’ve become a part of my everyday without me even noticing when it happened.",
+    "And honestly… I wouldn’t change a single thing about us.",
+    "I just want this… us… to stay like this."
+];
+
+let index = 0;
+let musicStarted = false;
+
+function nextMessage() {
+    const msgDiv = document.getElementById("msg");
+    const final = document.getElementById("finalMsg");
+    const music = document.getElementById("bgMusic");
+
+    if (!musicStarted) {
+        music.volume = 0.05;
+        music.play();
+        musicStarted = true;
+
+        let vol = 0.05;
+        let fade = setInterval(() => {
+            if (vol < 1) {
+                vol += 0.02;
+                music.volume = vol;
+            } else {
+                clearInterval(fade);
+            }
+        }, 300);
+    }
+
+    if (index < messages.length) {
+        msgDiv.style.opacity = 0;
+        setTimeout(() => {
+            msgDiv.innerText = messages[index];
+            msgDiv.style.opacity = 1;
+            index++;
+        }, 300);
+    } else {
+        msgDiv.style.opacity = 0;
+        final.style.opacity = 1;
+    }
+}
+
+/* Floating elements */
+const cuteFaces = ["💖","💕","✨","🥺","♡"];
+
+for (let i = 0; i < 20; i++) {
+    let el = document.createElement("div");
+    el.classList.add("cute");
+    el.innerHTML = cuteFaces[Math.floor(Math.random() * cuteFaces.length)];
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.animationDuration = (6 + Math.random() * 6) + "s";
+    el.style.fontSize = (16 + Math.random() * 18) + "px";
+    document.body.appendChild(el);
+}
+</script>
+
 </body>
-
 </html>
